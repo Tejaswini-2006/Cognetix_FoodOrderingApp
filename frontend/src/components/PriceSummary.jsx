@@ -1,6 +1,7 @@
 import React from 'react';
 import { Truck, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatCurrency } from '../utils/currency';
 
 const PriceSummary = ({ subtotalOverride, deliveryFeeOverride, totalOverride }) => {
   const cart = useCart();
@@ -28,7 +29,7 @@ const PriceSummary = ({ subtotalOverride, deliveryFeeOverride, totalOverride }) 
               </span>
             ) : (
               <span>
-                Add <strong>${freeRemaining.toFixed(2)}</strong> more for <strong>FREE Delivery</strong>
+                Add <strong>{formatCurrency(freeRemaining)}</strong> more for <strong>FREE Delivery</strong>
               </span>
             )}
           </div>
@@ -45,7 +46,7 @@ const PriceSummary = ({ subtotalOverride, deliveryFeeOverride, totalOverride }) 
       <div className="summary-breakdown">
         <div className="summary-row">
           <span className="row-label">Item Subtotal</span>
-          <span className="row-val">${subtotal.toFixed(2)}</span>
+          <span className="row-val">{formatCurrency(subtotal)}</span>
         </div>
 
         <div className="summary-row">
@@ -54,7 +55,7 @@ const PriceSummary = ({ subtotalOverride, deliveryFeeOverride, totalOverride }) 
             {deliveryFee === 0 ? (
               <span className="free-badge-text">FREE</span>
             ) : (
-              `$${deliveryFee.toFixed(2)}`
+              formatCurrency(deliveryFee)
             )}
           </span>
         </div>
@@ -63,7 +64,7 @@ const PriceSummary = ({ subtotalOverride, deliveryFeeOverride, totalOverride }) 
 
         <div className="summary-row total-row">
           <span className="total-label">Total to Pay</span>
-          <span className="total-val">${total.toFixed(2)}</span>
+          <span className="total-val">{formatCurrency(total)}</span>
         </div>
       </div>
 

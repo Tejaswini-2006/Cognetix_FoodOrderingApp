@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import PriceSummary from '../components/PriceSummary';
 import EmptyState from '../components/EmptyState';
 import { Trash2, Plus, Minus, ArrowRight, ArrowLeft } from 'lucide-react';
+import { formatCurrency } from '../utils/currency';
 
 const Cart = () => {
   const {
@@ -58,7 +59,7 @@ const Cart = () => {
             <div className="cart-items-card card">
               {cartItems.map((item) => {
                 const food = item.foodItem;
-                const itemTotal = (food.price * item.quantity).toFixed(2);
+                const itemTotal = formatCurrency(food.price * item.quantity);
 
                 return (
                   <div key={food._id} className="cart-item-row">
@@ -83,7 +84,7 @@ const Cart = () => {
 
                       <div className="cart-item-meta">
                         <span className="cart-category">{food.category}</span>
-                        <span className="cart-unit-price">${food.price.toFixed(2)} each</span>
+                        <span className="cart-unit-price">{formatCurrency(food.price)} each</span>
                       </div>
 
                       {/* Quantity Controls and Subtotal */}
@@ -107,7 +108,7 @@ const Cart = () => {
                         </div>
 
                         <div className="cart-item-total-price">
-                          ${itemTotal}
+                          {itemTotal}
                         </div>
                       </div>
                     </div>

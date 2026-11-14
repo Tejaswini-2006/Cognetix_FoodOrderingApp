@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { formatCurrency } from '../utils/currency';
 import {
   RotateCcw,
   Clock,
@@ -142,7 +143,7 @@ const MyOrders = () => {
                   <div className="order-card-footer">
                     <div className="order-cost-box">
                       <span className="cost-label">Total Amount:</span>
-                      <strong className="cost-amount">${order.total.toFixed(2)}</strong>
+                      <strong className="cost-amount">{formatCurrency(order.total)}</strong>
                     </div>
 
                     <Link to={`/orders/${order._id}`} className="btn btn-outline btn-sm">

@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import OrderStatusStepper from '../components/OrderStatusStepper';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatCurrency } from '../utils/currency';
 import {
   ArrowLeft,
   RotateCcw,
@@ -226,11 +227,11 @@ const OrderDetails = () => {
                     />
                     <div className="item-row-info">
                       <h4 className="item-row-name">{item.name}</h4>
-                      <span className="item-row-unit-price">${item.price.toFixed(2)} each</span>
+                      <span className="item-row-unit-price">{formatCurrency(item.price)} each</span>
                     </div>
                     <div className="item-row-qty">Qty: {item.quantity}</div>
                     <div className="item-row-total">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatCurrency(item.price * item.quantity)}
                     </div>
                   </div>
                 ))}
@@ -240,16 +241,16 @@ const OrderDetails = () => {
               <div className="order-totals-breakdown">
                 <div className="totals-row">
                   <span>Subtotal</span>
-                  <span>${order.subtotal.toFixed(2)}</span>
+                  <span>{formatCurrency(order.subtotal)}</span>
                 </div>
                 <div className="totals-row">
                   <span>Delivery Fee</span>
-                  <span>{order.deliveryFee === 0 ? 'FREE' : `$${order.deliveryFee.toFixed(2)}`}</span>
+                  <span>{order.deliveryFee === 0 ? 'FREE' : formatCurrency(order.deliveryFee)}</span>
                 </div>
                 <div className="totals-divider"></div>
                 <div className="totals-row final-grand-total">
                   <span>Grand Total</span>
-                  <span className="grand-price">${order.total.toFixed(2)}</span>
+                  <span className="grand-price">{formatCurrency(order.total)}</span>
                 </div>
               </div>
             </div>

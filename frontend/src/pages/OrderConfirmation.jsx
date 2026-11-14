@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatCurrency } from '../utils/currency';
 import {
   CheckCircle,
   Clock,
@@ -138,7 +139,7 @@ const OrderConfirmation = () => {
                   <span className="receipt-name">{item.name}</span>
                 </div>
                 <span className="receipt-price">
-                  ${(item.price * item.quantity).toFixed(2)}
+                  {formatCurrency(item.price * item.quantity)}
                 </span>
               </div>
             ))}
@@ -148,16 +149,16 @@ const OrderConfirmation = () => {
           <div className="receipt-totals">
             <div className="receipt-total-row">
               <span>Subtotal:</span>
-              <span>${order.subtotal.toFixed(2)}</span>
+              <span>{formatCurrency(order.subtotal)}</span>
             </div>
             <div className="receipt-total-row">
               <span>Delivery Fee:</span>
-              <span>{order.deliveryFee === 0 ? 'FREE' : `$${order.deliveryFee.toFixed(2)}`}</span>
+              <span>{order.deliveryFee === 0 ? 'FREE' : formatCurrency(order.deliveryFee)}</span>
             </div>
             <div className="receipt-total-divider"></div>
             <div className="receipt-total-row final-row">
               <span>Grand Total:</span>
-              <span className="receipt-grand-total">${order.total.toFixed(2)}</span>
+              <span className="receipt-grand-total">{formatCurrency(order.total)}</span>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Star, Clock, Flame, Plus, Minus, ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatCurrency } from '../utils/currency';
 
 const FoodDetailModal = ({ food, onClose }) => {
   const { addToCart, getItemQuantity, updateQuantity } = useCart();
@@ -31,7 +32,7 @@ const FoodDetailModal = ({ food, onClose }) => {
     }, 600);
   };
 
-  const itemTotal = (food.price * modalQty).toFixed(2);
+  const itemTotal = formatCurrency(food.price * modalQty);
 
   return (
     <div className="modal-backdrop animate-fade-in" onClick={onClose}>
@@ -77,7 +78,7 @@ const FoodDetailModal = ({ food, onClose }) => {
             <div className="modal-action-row">
               <div className="modal-price-col">
                 <span className="price-label">Price</span>
-                <span className="modal-price">${food.price.toFixed(2)}</span>
+                <span className="modal-price">{formatCurrency(food.price)}</span>
               </div>
 
               <div className="modal-qty-stepper">
@@ -114,7 +115,7 @@ const FoodDetailModal = ({ food, onClose }) => {
                 </>
               ) : (
                 <>
-                  <ShoppingBag size={20} /> Add to Cart • ${itemTotal}
+                  <ShoppingBag size={20} /> Add to Cart • {itemTotal}
                 </>
               )}
             </button>

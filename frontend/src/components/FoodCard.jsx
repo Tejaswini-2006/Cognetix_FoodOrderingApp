@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Star, Clock, Plus, Minus, Flame, Eye } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatAmount } from '../utils/currency';
 
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';
 
@@ -82,8 +83,8 @@ const FoodCard = ({ food, onQuickView }) => {
         {/* Price and Cart Action */}
         <div className="food-bottom-row">
           <div className="price-container">
-            <span className="price-currency">$</span>
-            <span className="price-amount">{food.price.toFixed(2)}</span>
+            <span className="price-currency">₹</span>
+            <span className="price-amount">{formatAmount(food.price)}</span>
           </div>
 
           <div className="action-wrapper" onClick={(e) => e.stopPropagation()}>

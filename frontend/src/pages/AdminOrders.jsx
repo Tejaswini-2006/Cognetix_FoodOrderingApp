@@ -3,6 +3,7 @@ import { Navigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatCurrency } from '../utils/currency';
 import {
   ShieldCheck,
   RotateCcw,
@@ -181,7 +182,7 @@ const AdminOrders = () => {
                       </span>
                     </td>
                     <td>
-                      <strong className="table-total">${order.total.toFixed(2)}</strong>
+                      <strong className="table-total">{formatCurrency(order.total)}</strong>
                     </td>
                     <td className="table-date">
                       {new Date(order.createdAt).toLocaleDateString([], {

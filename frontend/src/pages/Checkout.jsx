@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import api from '../services/api';
 import PriceSummary from '../components/PriceSummary';
+import { formatCurrency } from '../utils/currency';
 import {
   MapPin,
   User,
@@ -296,7 +297,7 @@ const Checkout = () => {
                     <span className="preview-qty">{item.quantity}x</span>
                     <span className="preview-name">{item.foodItem.name}</span>
                     <span className="preview-price">
-                      ${(item.foodItem.price * item.quantity).toFixed(2)}
+                      {formatCurrency(item.foodItem.price * item.quantity)}
                     </span>
                   </div>
                 ))}
@@ -310,7 +311,7 @@ const Checkout = () => {
               disabled={loading}
               className="btn btn-primary btn-block btn-lg mt-3 place-order-btn"
             >
-              {loading ? 'Processing Order...' : `Place Order • $${finalTotal.toFixed(2)}`}
+              {loading ? 'Processing Order...' : `Place Order • ${formatCurrency(finalTotal)}`}
               {!loading && <ArrowRight size={18} />}
             </button>
           </div>

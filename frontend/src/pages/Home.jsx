@@ -47,7 +47,7 @@ const REVIEWS = [
     name: 'Emma Watson',
     rating: 5,
     role: 'Graphic Designer',
-    comment: 'The Molten Lava Cake was pure perfection! Also love that delivery was free once my cart crossed $30. Will definitely order again this weekend.',
+    comment: 'The Molten Lava Cake was pure perfection! Also love that delivery was free once my cart crossed ₹30. Will definitely order again this weekend.',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'
   }
 ];
@@ -127,7 +127,7 @@ const Home = () => {
               </div>
               <div className="trust-item">
                 <Truck size={18} className="trust-icon" />
-                <span>Free Delivery Over $30</span>
+                <span>Free Delivery Over ₹30</span>
               </div>
               <div className="trust-item">
                 <ShieldCheck size={18} className="trust-icon" />
@@ -238,7 +238,7 @@ const Home = () => {
                 Get 20% OFF Your First QuickBite Order!
               </h2>
               <p className="promo-desc">
-                Use code <span className="coupon-code">QUICKBITE20</span> at checkout to enjoy discounts on all orders above $25. Valid for new and returning users.
+                Use code <span className="coupon-code">QUICKBITE20</span> at checkout to enjoy discounts on all orders above ₹25. Valid for new and returning users.
               </p>
               <Link to="/menu" className="btn btn-primary btn-lg mt-3">
                 Claim Offer & Order Now <ArrowRight size={18} />

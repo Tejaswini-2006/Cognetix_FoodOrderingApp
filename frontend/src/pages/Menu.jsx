@@ -171,8 +171,8 @@ const Menu = () => {
               >
                 <option value="newest">Newest Added</option>
                 <option value="rating">Highest Rated ★</option>
-                <option value="price-asc">Price: Low to High ($ &rarr; $$$)</option>
-                <option value="price-desc">Price: High to Low ($$$ &rarr; $)</option>
+                <option value="price-asc">Price: Low to High (₹ &rarr; ₹₹₹)</option>
+                <option value="price-desc">Price: High to Low (₹₹₹ &rarr; ₹)</option>
                 <option value="name-asc">Alphabetical (A - Z)</option>
               </select>
             </div>
