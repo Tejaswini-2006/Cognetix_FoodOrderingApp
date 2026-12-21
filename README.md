@@ -31,7 +31,7 @@ All user authentication, cart checkout calculations, prices, inventory availabil
 ## 3. Technology Stack
 
 ### Frontend Architecture
-- **Framework:** React.js (v18.3.1) with Vite (v6.4.5) for ultra-fast HMR and building
+- **Framework:** React.js (`^18.3.1`) with Vite (`^6.0.7`) for fast HMR and building
 - **Routing:** React Router DOM (v6.28.0) with nested routes, ProtectedRoute, and AdminRoute
 - **State Management:** React Context API (`AuthContext` for session & roles; `CartContext` for persistent shopping cart)
 - **API Client:** Axios (v1.7.9) with automated Bearer token attachment and 401 interception
@@ -48,6 +48,19 @@ All user authentication, cart checkout calculations, prices, inventory availabil
   - Request body & parameter validation (`express-validator`)
   - Strict CORS policy & centralized error-handling middleware
 - **Logging & Monitoring:** Morgan HTTP logger and healthcheck endpoint (`/api/health`)
+
+### System Architecture Diagram
+
+```mermaid
+flowchart LR
+    Browser["React 18 + Vite 6 UI\n(localhost:5173)"] --> Proxy["Vite /api Proxy\n(or VITE_API_URL)"]
+    Proxy -->|"HTTP / JSON + JWT Bearer"| API["Express 4.21 Server\n(backend/server.js :5000)"]
+    API --> Auth["/api/auth (JWT + bcryptjs)"]
+    API --> Foods["/api/foods (Catalog, Filter, Admin CRUD)"]
+    API --> Orders["/api/orders (Server Price Verification)"]
+    API --> Admin["/api/admin (Order Fulfillment Portal)"]
+    Auth & Foods & Orders & Admin --> DB[("MongoDB via Mongoose 8.9\n(User, FoodItem, Order)")]
+```
 
 ---
 
@@ -380,15 +393,36 @@ For production hosting, the following modern architecture is recommended:
 
 ---
 
-## 12. Known Limitations & Future Enhancements
+## 12. Security, Scalability & Feasibility
+
+### Security Notes
+- **Implemented:** `bcryptjs` password hashing, JWT Bearer auth, role-based admin checks (`adminMiddleware`), `express-validator` request validation, ownership enforcement on order detail lookup, and server-side checkout price recalculation.
+- **Recommended Production Hardening:** Restrict the permissive CORS fallback (`return callback(null, true)`) in `backend/server.js` to the deployed frontend origin, reduce `express.json({ limit: '10mb' })` if large uploads aren't needed, declare `const server` (currently assigned implicitly in `server.js`), and add rate limiting (`express-rate-limit`) + `helmet`.
+
+### Scalability & Feasibility
+- **Feasibility:** High — complete MERN stack with seed data, admin fulfillment portal, and automated backend tests (`node --test`).
+- **Scalability:** Stateless JWT auth and static Vite builds scale horizontally. Production growth would benefit from Redis caching for menu reads, MongoDB Atlas Search for text queries, WebSockets/SSE for real-time order updates, and cloud object storage for food photography.
+
+---
+
+## 13. Known Limitations & Future Enhancements
 
 - **Payment Gateway:** Real payment gateways (e.g. Stripe, Razorpay) are not integrated in this internship assignment; payment is handled via Cash on Delivery and clearly labeled Demo Sandbox simulation.
 - **SMS / Push Notifications:** Real-time push notifications are simulated via the in-app polling/refresh system and visual status stepper. Socket.io integration could be added in future versions for instant push updates.
 
 ---
 
-## 13. License & Acknowledgements
+## 14. Contribution Guidelines
+
+1. Fork the repository and create a branch (`git checkout -b feature/your-feature`).
+2. Never commit `.env` files, secrets, or real customer data.
+3. Run `cd backend && npm test` (with MongoDB running) and `cd frontend && npm run build` before opening a PR.
+
+---
+
+## 15. License & Acknowledgements
 
 Created for the **Cognetix Technology Full-Stack Developer Internship**.  
 Authored by **Tejaswini Rakhunde** ([@Tejaswini-2006](https://github.com/Tejaswini-2006)).
 All food photographs courtesy of [Unsplash](https://unsplash.com).
+`package.json` declares `"license": "ISC"`; no standalone `LICENSE` file is currently present.
